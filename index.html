@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão Aura</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="sketch.js" defer></script>
+</head>
+<body>
+<div class="card">
+    <h2>Missão Aura</h2>
+
+    <div class="background">
+        <img src="img/Background.jpg" alt="Fundo da missão">
+    </div>
+
+    <form id="auraForm">
+        <table>
+            <tr><td><label for="nome"><strong>Nome do Participante:</strong></label></td></tr>
+            <tr><td><input type="text" id="nome" required placeholder="Digite seu nome"></td></tr>
+            <tr><td><label for="nascimento"><strong>Data de Nascimento:</strong></label></td></tr>
+            <tr><td><input type="date" id="nascimento" required></td></tr>
+        </table>
+
+        <h3>Preferências da Missão</h3>
+
+        <div class="pergunta-bloco">
+            <label>1. O que você prefere fazer?</label><br>
+            <select id="p1" required>
+                <option value="">Selecione...</option>
+                <option value="Reparos">Reparar a nave e lidar com máquinas.</option>
+                <option value="Pilotar">Pilotar a nave bem tranquilo.</option>
+                <option value="Culinaria">Cozinhar miojo de 3 minutos em 2:59 para a tripulação.</option>
+                <option value="Combatente">Destruir tudo e todos.</option>
+                <option value="Mascote">Nada, só ficar zoando mesmo.</option>
+                <option value="Liderar">Mandar nos outros sentado comendo Doritos.</option>
+                <option value="Assasino">Fazer minhas coisas e ficar sozinho.</option>
+            </select>
+        </div>
+
+        <div class="pergunta-bloco">
+            <label>2. Qual ambiente de trabalho você considera mais adequado?</label><br>
+            <select id="p2" required>
+                <option value="">Selecione...</option>
+                <option value="Reparos">Oficina da nave.</option>
+                <option value="Pilotar">Cabine de comando.</option>
+                <option value="Culinaria">Cozinha com cooktop.</option>
+                <option value="Combatente">O campo de batalha.</option>
+                <option value="Mascote">Sala da resenha.</option>
+                <option value="Liderar">Cadeira de comando.</option>
+                <option value="Assasino">Sala escura que ninguém vai.</option>
+            </select>
+        </div>
+
+        <div class="pergunta-bloco">
+            <label>3. O que você faz quando algo dá errado na missão?</label><br>
+            <select id="p3" required>
+                <option value="">Selecione...</option>
+                <option value="Reparos">Se algo mecânico quebrou, tento reparar.</option>
+                <option value="Pilotar">Piloto a nave para longe do perigo.</option>
+                <option value="Culinaria">Ajudo cozinhando comidas interestelares.</option>
+                <option value="Combatente">Acabo com tudo e todos.</option>
+                <option value="Mascote">Me divirto para evitar o perigo.</option>
+                <option value="Liderar">Mando os outros fazerem o que julgo certo.</option>
+                <option value="Assasino">Resolvo tudo sozinho sem sujeira.</option>
+            </select>
+        </div>
+
+        <div class="pergunta-bloco">
+            <label>4. Qual é o seu dom natural?</label><br>
+            <select id="p4" required>
+                <option value="">Selecione...</option>
+                <option value="Reparos">Reparar coisas mecânicas complexas.</option>
+                <option value="Pilotar">Pilotar igual Max Verstappen no espaço.</option>
+                <option value="Culinaria">Cozinhar igual Food Wars.</option>
+                <option value="Combatente">Ser uma máquina de destruição igual Kratos.</option>
+                <option value="Mascote">Animar todos os tripulantes.</option>
+                <option value="Liderar">Ser frio e dar ordens igual Gendo Ikari.</option>
+                <option value="Assasino">Eliminar quem julgo inferior.</option>
+            </select>
+        </div>
+
+        <button type="button" onclick="calcularPerfil()">Descobrir Perfil</button>
+    </form>
+
+    <!-- Modal -->
+    <div id="modalResultado" class="modal">
+        <div class="modal-conteudo">
+            <h3>Resultado da Missão Aura</h3>
+            <p id="msgNome"></p>
+            <p id="msgIdade"></p>
+            <p id="msgPerfil"></p>
+            <p id="msgRecomendacao"></p>
+
+            <div id="caixa-respostas-usuario">
+                <h4>Suas Opções Selecionadas:</h4>
+                <ul id="listaRespostasUsuario"></ul>
+            </div>
+
+            <!-- Uma única imagem, cujo src é trocado pelo JS -->
+            <div class="imagem-container">
+                <img id="imgPerfil" src="" alt="Imagem do perfil">
+            </div>
+
+            <button type="button" id="btnRefazer" onclick="refazerTeste()">Refazer</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
